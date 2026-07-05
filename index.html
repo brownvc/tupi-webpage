@@ -1,0 +1,124 @@
+---
+redirect_from: tupi/
+---
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Testing using Privileged Information (TUPI)</title>
+
+  <!-- Brown brand fonts (Minion 3 + Freight Sans), the lab's Adobe Fonts kit. -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/diw5pgv.css">
+
+  <!-- Shared BVC project-page styles + JS (bar, logo registry, theme). -->
+  <link rel="stylesheet" href="https://visual.cs.brown.edu/projects/shared/project.css">
+  <script defer src="https://visual.cs.brown.edu/projects/shared/project.js"></script>
+
+  <!-- Pre-paint theme: apply the stored/OS choice before first render (no
+       flash). Same localStorage 'theme' key + attribute as visual.cs.brown.edu. -->
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      var dark = t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-bs-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- The BVC bar (crest, section links, social icons, theme toggle) is
+       injected by the shared project.js. -->
+
+  <main class="project">
+
+    <h1 class="project-title">
+      Testing using Privileged Information (TUPI)
+      <span class="subtitle">by Adapting Features with Statistical Dependence</span>
+    </h1>
+    <p class="venue">ICCV 2021</p>
+
+    <div class="authors">
+      <span class="author"><a href="https://sites.google.com/view/kimki" target="_blank" rel="noopener">Kwang In Kim</a><sup>1</sup>,</span>
+      <span class="author"><a href="https://jamestompkin.com/" target="_blank" rel="noopener">James Tompkin</a><sup>2</sup></span>
+    </div>
+    <div class="affil-logos">
+      <span class="logo-item"><sup>1</sup><span data-logo="unist"></span></span>
+      <span class="logo-item"><sup>2</sup><span data-logo="brown-cs"></span></span>
+    </div>
+
+    <nav class="resource-row">
+      <a href="https://arxiv.org/pdf/2111.02865.pdf">Paper</a>
+      <a href="https://arxiv.org/abs/2111.02865">arXiv</a>
+      <a href="./assets/ICCV2021_KimTompkin_TestingUsingPrivilegedInformation.pptx">Slides (PPTX)</a>
+      <a href="#video">Video</a>
+    </nav>
+    <!-- CVF open-access link, commented out on the original page too:
+      https://openaccess.thecvf.com/content/ICCV2021/html/Kim_Testing_Using_Privileged_Information_by_Adapting_Features_With_Statistical_Dependence_ICCV_2021_paper.html -->
+
+    <figure class="teaser">
+      <img src="./images/teaser.png" alt="TUPI teaser: improving a trained predictor at test time with privileged information">
+      <figcaption>How might we improve a predictor <em>after</em> it has been trained and <em>without</em> having access to the original training data or labels?
+        We propose a new algorithm that can improve given predictions using <em>privileged information</em> available at test time.</figcaption>
+    </figure>
+
+    <section id="abstract-section">
+      <h2 id="abstract">Abstract</h2>
+      <p>
+        Given an imperfect predictor, we exploit additional features at test time to improve the predictions made, without retraining and without knowledge of the prediction function. This scenario arises if training labels or data are proprietary, restricted, or no longer available, or if training itself is prohibitively expensive. We assume that the additional features are useful if they exhibit strong statistical dependence to the underlying perfect predictor. Then, we empirically estimate and strengthen the statistical dependence between the initial noisy predictor and the additional features via manifold denoising. As an example, we show that this approach leads to improvement in real-world visual attribute ranking.
+      </p>
+    </section>
+
+    <section id="method-section">
+      <h2 id="method">Scenarios</h2>
+      <figure>
+        <img src="./images/scenarios.png" alt="Diagram of TUPI application scenarios">
+        <figcaption>Testing using Privileged Information (TUPI) scenarios are more common than you might think!</figcaption>
+      </figure>
+    </section>
+
+    <section id="video-section">
+      <h2 id="video">Video</h2>
+      <div class="embed">
+        <iframe src="https://www.youtube-nocookie.com/embed/OBvjqGS_T7c" title="TUPI presentation video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <section id="citation-section">
+      <h2 id="citation">Citation</h2>
+      <pre class="citation"><code>@inproceedings{KT2021:ICCV,
+ author = {Kwang In Kim and James Tompkin},
+ title = {Testing using Privileged Information by Adapting Features with Statistical Dependence},
+ booktitle = {Proc. ICCV},
+ pages = {9405--9413},
+ year = {2021},
+}</code></pre>
+    </section>
+
+    <section id="related-section">
+      <h2 id="related">Related Projects</h2>
+      <ul>
+        <li>ICCV 2017 &mdash; <a href="https://openaccess.thecvf.com/content_ICCV_2017/papers/Kim_Predictor_Combination_at_ICCV_2017_paper.pdf">Predictor combination at test time</a>&mdash;This paper presents an algorithm that improves a predictor of a (target) learning task based on the (reference) predictors of potentially relevant tasks, without having access to the internals of individual predictors.</li>
+        <li>ECCV 2020 &mdash; <a href="https://arxiv.org/pdf/2007.08012.pdf">Combining task predictors via enhancing joint predictability</a>&mdash;This paper presents an algorithm that improves a target task by jointly assessing the relevance of all references via adopting a Bayesian framework.</li>
+      </ul>
+    </section>
+
+    <section id="acknowledgements-section">
+      <h2 id="acknowledgements">Acknowledgements</h2>
+      <p>
+        This work was supported by the National Research Foundation of Korea (NRF) grant (No. 2021R1A2C2012195), Institute of Information and communications Technology Planning and evaluation (IITP) grant (2021--0--00537, Visual Common Sense Through Self-supervised Learning for Restoration of Invisible Parts in Images), and IITP grant (2020--0--01336, Artificial Intelligence Graduate School Program, UNIST), funded by the Korea government (MSIT). This material is based on research sponsored by Defense Advanced Research Projects Agency (DARPA) and Air Force Research Laboratory (AFRL) under agreement number FA8750-19-2-1006. The U.S. Government is authorized to reproduce and distribute reprints for Governmental purposes notwithstanding any copyright notation thereon. The views and conclusions contained herein are those of the authors and should not be interpreted as necessarily representing the official policies or endorsements, either expressed or implied, of Defense Advanced Research Projects Agency (DARPA) and Air Force Research Laboratory (AFRL) or the U.S. Government.
+      </p>
+    </section>
+
+    <footer class="logos" data-logos="unist brown-cs"></footer>
+
+  </main>
+</body>
+
+</html>
